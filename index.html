@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tool Launch" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>Tool Launch Mobile Workbook</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Tool Launch</h1>
+      <p id="subtitle">Mobile data collection workbook</p>
+    </div>
+    <button id="installBtn" class="ghost hidden">Install</button>
+  </header>
+
+  <main>
+    <section class="status-card">
+      <div class="status-grid">
+        <div><span class="label">SP#</span><strong id="statusSp">—</strong></div>
+        <div><span class="label">Tool#</span><strong id="statusTool">—</strong></div>
+        <div><span class="label">Completion</span><strong id="statusCompletion">0%</strong></div>
+      </div>
+      <div class="progress"><div id="completionBar"></div></div>
+    </section>
+
+    <nav id="sectionNav" class="section-nav" aria-label="Workbook sections"></nav>
+    <section id="app" class="app-shell"></section>
+  </main>
+
+  <div class="bottom-actions">
+    <button id="prevBtn" class="secondary">Back</button>
+    <button id="exportBtn" class="primary">Export</button>
+    <button id="reportToggleBtn" class="secondary">Report View</button>
+    <button id="nextBtn" class="secondary">Next</button>
+  </div>
+
+  <dialog id="exportDialog">
+    <form method="dialog" class="dialog-card">
+      <h2>Export / backup</h2>
+      <p class="muted">Data is saved on this phone automatically. Export a backup or a report when you are done. Exported file names include the SP# when entered.</p>
+      <button id="downloadJson" value="cancel" type="button">Download backup JSON</button>
+      <button id="downloadCsv" value="cancel" type="button">Download Excel-friendly CSV</button>
+      <button id="downloadReport" value="cancel" type="button">Download executive/customer HTML report</button>
+      <button id="previewReport" value="cancel" type="button">Preview report in app</button>
+      <button id="printReport" value="cancel" type="button">Print / save PDF report</button>
+      <label class="file-import">Import backup JSON<input id="importJson" type="file" accept="application/json,.json" /></label>
+      <button id="clearData" value="cancel" class="danger" type="button">Clear / reset form</button>
+      <button value="cancel">Close</button>
+    </form>
+  </dialog>
+
+  <template id="fieldTemplate">
+    <label class="field"><span></span><input /></label>
+  </template>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
